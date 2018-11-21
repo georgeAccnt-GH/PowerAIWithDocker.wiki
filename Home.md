@@ -13,6 +13,7 @@ ML application development steps cover 4 fundamental [stages](https://user-image
  * running ML model training experiments (e13n)
  * ML scoring script development (SS)
  * operationalization (o16n).  
+![AI pipeline creation components](https://user-images.githubusercontent.com/16708375/48814903-90d2f380-ed0a-11e8-8f4e-928171dea7dc.png)
   
 Each of these stages needs to be reproducible to ensure future auditing of the ML process and to allow future iterations of the ML model development.   
   
