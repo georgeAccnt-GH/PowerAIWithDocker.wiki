@@ -163,7 +163,7 @@ with the security token from the VM ssh session obtained as described above. E.g
 * You now have two Jupyter notebook server sessions running on the same VM, one under the host os, and the other inside the o11n AML SDK based  container. Both sessions point to the same directory and results files from each session should be visible inside the other. Obviously we will not run same notebook file in both sessions. In your windows laptop browser, the o11n container session is using port 9001, while the host OS session uses port 9000.  
   
 On the VM we have multiple docker containers running at the same time: __o11n__ container is started manually and it uses AML SDK to create and run __e13n__ and __SS__ docker images and run them in containers.  
-![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49090541-f738a400-f22b-11e8-9634-277d219e6761.png)
+![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49091615-3962e500-f22e-11e8-8c02-f263546df478.png)
    
 __o11n__ docker container uses AML SDK to create __o16n__ docker image by adding the deployment stack (flask app) to the __SS__ docker image. __o16n__ image is then pushed into an ACR and then deployed inot an ACI>
   
