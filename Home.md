@@ -105,7 +105,7 @@ drwxrwxrwx 5 loginvm0011 loginvm0011 4096 Nov  8 17:45 amlsdk
  
 ### Setup:
 1. Create the __o11n__ docker file and its associate image
-![Create 011n docker file and image](https://user-images.githubusercontent.com/16708375/49062386-f549f300-f1e1-11e8-93b5-88c27f7831df.PNG)
+![The 4 steps sequence to create 011n docker file and image](https://user-images.githubusercontent.com/16708375/49062386-f549f300-f1e1-11e8-93b5-88c27f7831df.PNG)
 
 
 * Launch jupyter server on the remote DLVM.  
@@ -137,6 +137,11 @@ The notebook builds the AML SDK docker image after first creating the conda envi
 docker run -it -p 9001:8888 -v /datadrive01/prj/PowerAIWithDocker/amlsdk/../:/workspace:rw georgedockeraccount/aml-sdk_docker:1.0.0 /bin/bash -c "source activate aml-sdk-conda-env && jupyter notebook --notebook-dir=/workspace --ip=* --port=8888 --no-browser --allow-root "   
 This mounts local project directory (/datadrive01/prj/PowerAIWithDocker/amlsdk/../) on the host VM to /workspace directory inside the container, All files tha exist on the host will be accessible inside the container, and all files written inside the container to /workspace directory will be available on the host VM during and after container existence.   
 The Jupiter notebook running inside the container listens to port 8888, which gets mapped to port 9001 on the host VM. These port should match the one opened on the VM using the portal.  
+
+1. Use the __o11n__ docker container to create the experimentation (__e13n__) and operationalization (__o16n__) images:
+![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49062392-faa73d80-f1e1-11e8-97ea-8deeff7bbd6f.PNG)  
+  
+
 You can run the commands below in a ssh window connected to your VM (as before, TMUX session commands are optional):   
 ```
 tmux new -s jupyter_docker_srvr 
