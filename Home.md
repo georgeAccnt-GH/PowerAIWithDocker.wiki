@@ -105,6 +105,8 @@ drwxrwxrwx 5 loginvm0011 loginvm0011 4096 Nov  8 17:45 amlsdk
  
 ### Setup:
 1. Create the __o11n__ docker file and its associate image
+![Create 011n docker file and image](https://user-images.githubusercontent.com/16708375/49062386-f549f300-f1e1-11e8-93b5-88c27f7831df.PNG)
+
 
 * Launch jupyter server on the remote DLVM.  
 TMUX session commands are optional (to exit a tmux session type "CTRL+b", then "d").  
