@@ -161,6 +161,17 @@ docker run -it -p 9001:8888 -v /datadrive01/prj/PowerAIWithDocker/amlsdk/../:/wo
 with the security token from the VM ssh session obtained as described above. E.g.:  [yourVM].eastus2.cloudapp.azure.com:9001/?token=cb9336bf029a76c1bef4b5d1b2576475ceb7ed93e0b4047c   
    
 * You now have two Jupyter notebook server sessions running on the same VM, one under the host os, and the other inside the o11n AML SDK based  container. Both sessions point to the same directory and results files from each session should be visible inside the other. Obviously we will not run same notebook file in both sessions. In your windows laptop browser, the o11n container session is using port 9001, while the host OS session uses port 9000.
+  
+* One can run AML SDK sample notebooks in o11n container to:
+ - create the e13n image and run it in a container to create a model  
+__amlsdk/AMLSDKNotebooks/00.configuration.ipynb__   
+__amlsdk/AMLSDKNotebooks/01.getting-started/04.train-on-remote-vm/04.train-on-remote-vm.ipynb__  
+  
+ - create the o16n image and deploy on an ACI:  
+__amlsdk/AMLSDKNotebooks/10.register-model-create-image-deploy-service/10.register-model-create-image-deploy-service.ipynb__  
+  
+
+
  
 
 ### Cleaning up:
