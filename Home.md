@@ -139,7 +139,7 @@ This mounts local project directory (/datadrive01/prj/PowerAIWithDocker/amlsdk/.
 The Jupiter notebook running inside the container listens to port 8888, which gets mapped to port 9001 on the host VM. These port should match the one opened on the VM using the portal.  
 
 1. Use the __o11n__ docker container to create the experimentation (__e13n__) and operationalization (__o16n__) images:
-![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49062392-faa73d80-f1e1-11e8-97ea-8deeff7bbd6f.PNG)  
+![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49251768-37e11a80-f3f0-11e8-980e-0ea37d7cf4c2.PNG)  
   
 
 You can run the commands below in a ssh window connected to your VM (as before, TMUX session commands are optional):   
@@ -163,7 +163,7 @@ with the security token from the VM ssh session obtained as described above. E.g
 * You now have two Jupyter notebook server sessions running on the same VM, one under the host os, and the other inside the o11n AML SDK based  container. Both sessions point to the same directory and results files from each session should be visible inside the other. Obviously we will not run same notebook file in both sessions. In your windows laptop browser, the o11n container session is using port 9001, while the host OS session uses port 9000.  
   
 On the VM we have multiple docker containers running at the same time: __o11n__ container is started manually and it uses AML SDK to create and run __e13n__ and __SS__ docker images and run them in containers.  
-![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49091615-3962e500-f22e-11e8-8c02-f263546df478.png)
+![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49251776-3ca5ce80-f3f0-11e8-8368-a6f08ee96425.PNG)
    
 __o11n__ docker container uses AML SDK to create __o16n__ docker image by adding the deployment stack (flask app) to the __SS__ docker image. __o16n__ image is then pushed into an ACR and then deployed inot an ACI>
   
