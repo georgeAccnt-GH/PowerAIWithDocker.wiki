@@ -160,6 +160,16 @@ docker run -it -p 9001:8888 -v /datadrive01/prj/PowerAIWithDocker/amlsdk/../:/wo
 [yourVM].eastus2.cloudapp.azure.com:9001  
 with the security token from the VM ssh session obtained as described above. E.g.:  [yourVM].eastus2.cloudapp.azure.com:9001/?token=cb9336bf029a76c1bef4b5d1b2576475ceb7ed93e0b4047c   
    
+* The Linux o11n AML SDK based container also runs on windows (make sure your disk is shared in docker "Settings" -> "Shared Drive". Use "Reset credentials" if you changed your password to re-share the disk ). For example, in an Anaconda prompt:  
+```
+(base) C:\Users\ghiordan\Documents>cd C:\repos\o16n_regular_ML_R_models_using_Azure_k8s   
+#docker run -it --volume %cd%:/workspace georgedockeraccount/aml-sdk_docker:sdk.v.1.0.2 bash   
+(base) C:\Users\ghiordan\Documents>docker run -it  -p 9001:8888 -v %cd%:/workspace georgedockeraccount/aml-sdk_docker:sdk.v.1.0.2 /bin/bash -c "source activate aml-sdk-conda-env && jupyter notebook --notebook-dir=/workspace --ip=* --port=8888 --no-browser --allow-root"   
+   
+# and then point local browser to:   
+http://localhost:9001/?token=security_token_printed_by_jupyter_session_started_above  
+```
+
 * You now have two Jupyter notebook server sessions running on the same VM, one under the host os, and the other inside the o11n AML SDK based  container. Both sessions point to the same directory and results files from each session should be visible inside the other. Obviously we will not run same notebook file in both sessions. In your windows laptop browser, the o11n container session is using port 9001, while the host OS session uses port 9000.  
   
 On the VM we have multiple docker containers running at the same time: __o11n__ container is started manually and it uses AML SDK to create and run __e13n__ and __SS__ docker images and run them in containers.  
