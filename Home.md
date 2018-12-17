@@ -30,15 +30,16 @@ We provide an e2e workflow that shows how to create each of the above 4 docker i
    
 ### Design  
   
-The overall design of an AI pipeline development process connects the data scientist's Windows (local) laptop to (potentially multiple) Azure Ubuntu VM-s used to create distinct docker images for each stage.   
+The overall design of an AI pipeline development process connects the data scientist's Windows (local) laptop (or a generic Azure VM that runs Docker) to (potentially multiple) Azure Ubuntu VM-s used as a compute context to create distinct docker images for each stage.   
 
-__o11n__ docker container is started manually on either Windows (local) laptop or on the Azure VM. It uses AML SDK to develop __e13n__ and __SS__ docker containers running at the same time on the on the Azure VM. __o11n__ docker container is also used to create and deploy the trained machine learning model in Azure.   
+Once created, the __o11n__ docker container is started manually on either Windows (local) laptop or directly on the compute context Ubuntu Azure VM. It uses AML SDK to develop __e13n__ and __SS__ docker containers running at the same time on the on the Azure VM. __o11n__ docker container is also used to create and deploy the trained machine learning model in Azure.   
 ![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49251776-3ca5ce80-f3f0-11e8-8368-a6f08ee96425.PNG)
 *Figure 2: AI pipeline container structure* 
    
 __o11n__ docker container uses AML SDK to create __o16n__ docker image by adding the deployment stack (flask app) to the __SS__ docker image. __o16n__ image is then pushed into an ACR and then deployed on an ACI or AKS cluster>
   
-  
+
+#### AI pipeline development steps:  
 o11n: We will use a Jupyter notebook running on the provisioned Azure DLVM to create the o11n image (based on AML SDK) or to manually create the training/e13n docker image (outside SDK).  
   
 e13n: Training/e13n docker container will run in a container on the same (DL)VM:   
