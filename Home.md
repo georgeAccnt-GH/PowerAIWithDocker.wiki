@@ -30,7 +30,7 @@ We provide an e2e workflow that shows how to create each of the above 4 docker i
    
 ### Design  
   
-The overall design of an AI pipeline development process connects the data scientist's Windows (local) laptop (or a generic Azure VM that runs Docker) to (potentially multiple) Azure Ubuntu VM-s used as a compute context to create distinct docker images for each stage.   
+The overall design of an AI pipeline development process connects the data scientist's Windows (local) laptop to one (or multiple) Azure Ubuntu VM used as a compute context to create distinct docker images for each stage.   
 
 Once created, the __o11n__ docker container is started manually on either Windows (local) laptop or directly on the compute context Ubuntu Azure VM. It uses AML SDK to develop __e13n__ and __SS__ docker containers running at the same time on the on the Azure VM. __o11n__ docker container is also used to create and deploy the trained machine learning model in Azure.   
 ![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49251776-3ca5ce80-f3f0-11e8-8368-a6f08ee96425.PNG)
