@@ -4,6 +4,12 @@ Welcome to the PowerAIWithDocker wiki!
   
   
 # PowerAIWithDocker  
+
+## Authors
+
+* **George Iordanescu** - *Initial work* - [Microsoft AI CAT](https://github.com/georgeAccnt-GH/PowerAIWithDocker)
+
+See also the list of [contributors](https://github.com/georgeAccnt-GH/PowerAIWithDocker/contributors) who participated in this project.  
   
 ### Overview  
 Reproducibility of Machine Learning (ML) model development and operationalization processes is a fundamental requirement for AI solutions in the cloud and on prem.    
