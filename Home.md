@@ -14,6 +14,7 @@ ML application development steps cover 4 fundamental [stages](https://user-image
  * ML scoring script development (SS)
  * operationalization (o16n).  
 ![AI pipeline creation components](https://user-images.githubusercontent.com/16708375/48814903-90d2f380-ed0a-11e8-8f4e-928171dea7dc.png)
+*Figure 1: ML application development steps cover 4 fundamental decoupled stages. orchestration (o11n) is used to control each of the other 3 stages*  
   
 Each of these stages needs to be reproducible to ensure future auditing of the ML process and to allow future iterations of the ML model development.   
   
@@ -28,7 +29,16 @@ The other three ML app development stages (o11n, SS) are not conceptually differ
 We provide an e2e workflow that shows how to create each of the above 4 docker images both within and outside AML Python SDK to create reproducible ML pipelines in Azure. We show both regular ML case (using simulated data and Kernel SVM to build a curved classification hyperplane) and deep learning using pretrained models for image classification using Keras/TF framework.  
    
 ### Design  
-The 
+  
+The overall design of an AI pipeline development process connects the data scientist's Windows (local) laptop to (potentially multiple) Azure Ubuntu VM-s used to create distinct docker images for each stage.   
+
+__o11n__ docker container is started manually on either Windows (local) laptop or on the Azure VM. It uses AML SDK to develop __e13n__ and __SS__ docker containers running at the same time on the on the Azure VM. __o11n__ docker container is also used to create and deploy the trained machine learning model in Azure.   
+![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49251776-3ca5ce80-f3f0-11e8-8368-a6f08ee96425.PNG)
+*Figure 2: AI pipeline container structure* 
+   
+__o11n__ docker container uses AML SDK to create __o16n__ docker image by adding the deployment stack (flask app) to the __SS__ docker image. __o16n__ image is then pushed into an ACR and then deployed on an ACI or AKS cluster>
+  
+  
 o11n: We will use a Jupyter notebook running on the provisioned Azure DLVM to create the o11n image (based on AML SDK) or to manually create the training/e13n docker image (outside SDK).  
   
 e13n: Training/e13n docker container will run in a container on the same (DL)VM:   
@@ -106,9 +116,8 @@ drwxrwxrwx 5 loginvm0011 loginvm0011 4096 Nov  8 17:45 amlsdk
 ### Setup:
 1. Create the __o11n__ docker file and its associate image
 ![The 4 steps sequence to create 011n docker file and image](https://user-images.githubusercontent.com/16708375/49062386-f549f300-f1e1-11e8-93b5-88c27f7831df.PNG)
-*Figure 1: ML application development steps cover 4 fundamental stages: o11n, e13n, SS, and o16n*
-
-
+*Figure 3: o11n docker file and image can be created in 4 basic steps*
+  
 * Launch jupyter server on the remote DLVM.  
 TMUX session commands are optional (to exit a tmux session type "CTRL+b", then "d").  
 You may change the port number (9000 below) to any other port you may have opened on the VM for the Jupyter notebook server.   
@@ -142,7 +151,8 @@ The Jupiter notebook running inside the container listens to port 8888, which ge
 As described below, the Linux/Ubuntu based o11n AML SDK docker image created above can also be run as a Linux container on a Windows machine.
 
 2. Use the __o11n__ docker container to create the experimentation (__e13n__) and operationalization (__o16n__) images:
-![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49251768-37e11a80-f3f0-11e8-980e-0ea37d7cf4c2.PNG)  
+![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49251768-37e11a80-f3f0-11e8-980e-0ea37d7cf4c2.PNG) 
+*Figure 4: o11n image controls the experimentation (__e13n__) docker image creation* 
   
 
 You can run the commands below in a ssh window connected to your VM (as before, TMUX session commands are optional):   
@@ -175,11 +185,7 @@ http://localhost:9001/?token=security_token_printed_by_jupyter_session_started_a
 
 * You now have two Jupyter notebook server sessions running on the same VM, one under the host os, and the other inside the o11n AML SDK based  container. Both sessions point to the same directory and results files from each session should be visible inside the other. Obviously we will not run same notebook file in both sessions. In your windows laptop browser, the o11n container session is using port 9001, while the host OS session uses port 9000.  
   
-On the VM we have multiple docker containers running at the same time: __o11n__ container is started manually and it uses AML SDK to create and run __e13n__ and __SS__ docker images and run them in containers.  
-![ai_pipeline_docker_containers](https://user-images.githubusercontent.com/16708375/49251776-3ca5ce80-f3f0-11e8-8368-a6f08ee96425.PNG)
-   
-__o11n__ docker container uses AML SDK to create __o16n__ docker image by adding the deployment stack (flask app) to the __SS__ docker image. __o16n__ image is then pushed into an ACR and then deployed on an ACI or AKS cluster>
-  
+
 * One can run AML SDK sample notebooks in o11n container to:
  - create the e13n image and run it in a container to create a model  
 __amlsdk/AMLSDKNotebooks/00.configuration.ipynb__   
