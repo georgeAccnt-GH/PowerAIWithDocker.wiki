@@ -28,7 +28,7 @@ The other three ML app development stages (o11n, SS) are not conceptually differ
 We provide an e2e workflow that shows how to create each of the above 4 docker images both within and outside AML Python SDK to create reproducible ML pipelines in Azure. We show both regular ML case (using simulated data and Kernel SVM to build a curved classification hyperplane) and deep learning using pretrained models for image classification using Keras/TF framework.  
    
 ### Design  
-
+The 
 o11n: We will use a Jupyter notebook running on the provisioned Azure DLVM to create the o11n image (based on AML SDK) or to manually create the training/e13n docker image (outside SDK).  
   
 e13n: Training/e13n docker container will run in a container on the same (DL)VM:   
@@ -106,6 +106,7 @@ drwxrwxrwx 5 loginvm0011 loginvm0011 4096 Nov  8 17:45 amlsdk
 ### Setup:
 1. Create the __o11n__ docker file and its associate image
 ![The 4 steps sequence to create 011n docker file and image](https://user-images.githubusercontent.com/16708375/49062386-f549f300-f1e1-11e8-93b5-88c27f7831df.PNG)
+*Figure 1: ML application development steps cover 4 fundamental stages: o11n, e13n, SS, and o16n*
 
 
 * Launch jupyter server on the remote DLVM.  
@@ -133,12 +134,14 @@ with the security token from the VM ssh session obtained as described above. E.g
 Before you run the notebook, make sure you save your dockerhub login info in first cell that starts with __%%writefile .env__.   
 The notebook builds the AML SDK docker image after first creating the conda environment .yml file (aml_sdk_conda_dep_file.yml) that encapsulates the SDK sample notebooks dependencies and the SDK docker file (dockerfile_1.0.0).
 
-* The notebook also prints the command that can be used to start the SDK docker image container:  
+* The notebook also prints the command that can be used to run the o11n AML SDK docker image in a container on a Linux machine:  
 docker run -it -p 9001:8888 -v /datadrive01/prj/PowerAIWithDocker/amlsdk/../:/workspace:rw georgedockeraccount/aml-sdk_docker:1.0.0 /bin/bash -c "source activate aml-sdk-conda-env && jupyter notebook --notebook-dir=/workspace --ip=* --port=8888 --no-browser --allow-root "   
 This mounts local project directory (/datadrive01/prj/PowerAIWithDocker/amlsdk/../) on the host VM to /workspace directory inside the container, All files tha exist on the host will be accessible inside the container, and all files written inside the container to /workspace directory will be available on the host VM during and after container existence.   
 The Jupiter notebook running inside the container listens to port 8888, which gets mapped to port 9001 on the host VM. These port should match the one opened on the VM using the portal.  
+  
+As described below, the Linux/Ubuntu based o11n AML SDK docker image created above can also be run as a Linux container on a Windows machine.
 
-1. Use the __o11n__ docker container to create the experimentation (__e13n__) and operationalization (__o16n__) images:
+2. Use the __o11n__ docker container to create the experimentation (__e13n__) and operationalization (__o16n__) images:
 ![Steps 5, 6 nd 7 describe how to use __o11n__ docker container experimentation (__e13n__) and operationalization (__o16n__) ](https://user-images.githubusercontent.com/16708375/49251768-37e11a80-f3f0-11e8-980e-0ea37d7cf4c2.PNG)  
   
 
@@ -160,7 +163,7 @@ docker run -it -p 9001:8888 -v /datadrive01/prj/PowerAIWithDocker/amlsdk/../:/wo
 [yourVM].eastus2.cloudapp.azure.com:9001  
 with the security token from the VM ssh session obtained as described above. E.g.:  [yourVM].eastus2.cloudapp.azure.com:9001/?token=cb9336bf029a76c1bef4b5d1b2576475ceb7ed93e0b4047c   
    
-* The Linux o11n AML SDK based container also runs on Windows (make sure your disk is shared in docker "Settings" -> "Shared Drive". Use "Reset credentials" if you changed your password to re-share the disk ). For example, in an Anaconda prompt:  
+* The Linux o11n AML SDK based container also runs on Windows (make sure your Win machine disk is shared in docker "Settings" -> "Shared Drive". To re-share the Win machine disk, use "Reset credentials" if you changed your password). For example, in an Anaconda prompt:  
 ```
 (base) C:\Users\ghiordan\Documents>cd C:\repos\o16n_regular_ML_R_models_using_Azure_k8s   
 (base) C:\repos\o16n_regular_ML_R_models_using_Azure_k8s>docker run -it  -p 9001:8888 -v %cd%:/workspace georgedockeraccount/aml-sdk_docker:sdk.v.1.0.2 /bin/bash -c "source activate aml-sdk-conda-env && jupyter notebook --notebook-dir=/workspace --ip=* --port=8888 --no-browser --allow-root"   
