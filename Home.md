@@ -118,6 +118,7 @@ sudo chmod -R ugo=rwx  /datadrive01/
 * The project code structure is shown below. 
 
 ```
+cd ./PowerAIWithDocker/
 ls -l ./
 total 16
 drwxrwxrwx 5 loginvm0011 loginvm0011 4096 Nov  8 17:45 amlsdk
